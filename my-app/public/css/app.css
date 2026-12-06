@@ -27,6 +27,7 @@ body {
 .btn {
     background: #2563eb; color: #ffffff; border: 0; border-radius: 4px;
     padding: 8px 14px; text-decoration: none; cursor: pointer; font-size: 14px;
+    display: inline-block;
 }
 
 .alert { padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; }
