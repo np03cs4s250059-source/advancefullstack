@@ -1,32 +1,29 @@
 @extends('layouts.app')
 
+@section('title', 'Log In')
+
 @section('content')
-<div class="container mt-5" style="max-width: 480px;">
-    <h2 class="mb-4">Log In</h2>
-
-    <form method="POST" action="/login">
-        @csrf
-
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" name="email" id="email"
-                   class="form-control @error('email') is-invalid @enderror"
-                   value="{{ old('email') }}" required autofocus>
-            @error('email')
-                <div class="invalid-feedback">{{ $message }}</div>
-            @enderror
+<div class="flex h-full items-center justify-center py-4 md:py-10">
+    <div class="w-full max-w-md mx-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="mb-6 text-center">
+            <h2 class="text-2xl font-bold text-gray-900">Log In</h2>
+            <p class="mt-1 text-sm text-gray-500">Welcome back. Sign in to manage courses and students.</p>
         </div>
 
-        <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" name="password" id="password"
-                   class="form-control @error('password') is-invalid @enderror" required>
-            @error('password')
-                <div class="invalid-feedback">{{ $message }}</div>
-            @enderror
-        </div>
+        <form method="POST" action="/login" class="space-y-5">
+            @csrf
 
-        <button type="submit" class="btn btn-primary">Log In</button>
-    </form>
+            <x-form-input name="email" label="Email" type="email" required autofocus />
+
+            <x-form-input name="password" label="Password" type="password" required />
+
+            <button type="submit" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700">Log In</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account?
+            <a href="/register" class="font-medium text-blue-600 hover:text-blue-700 hover:underline">Register</a>
+        </p>
+    </div>
 </div>
 @endsection
